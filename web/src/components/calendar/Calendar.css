@@ -1,0 +1,465 @@
+.calendar-overlay {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 3vh 3vw;
+  background: rgb(6 9 9 / 58%);
+}
+
+.calendar-panel {
+  position: relative;
+  isolation: isolate;
+  --surface: #181e25;
+  --tile: #202932;
+  --line: #35404a;
+  --ink: #f9f4e8;
+  --muted: #b2bac4;
+  --accent: #e6c996;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.5fr);
+  width: min(1100px, 100%);
+  max-height: 94vh;
+  overflow: auto;
+  border: 6px ridge #826343;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 28px 90px rgb(0 0 0 / 55%);
+}
+
+.calendar-panel[data-theme="christmas"] {
+  --surface: #0e1b2a;
+  --tile: #142234;
+  --line: #9f8050;
+  --ink: #fff9f5;
+  --muted: #e4dacb;
+  --accent: #fff1e8;
+  box-sizing: border-box;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
+  width: min(1300px, 100%);
+  border: 1px solid #d6b47580;
+  border-radius: 18px;
+}
+
+[data-theme="christmas"] .calendar-art {
+  object-position: 27% center;
+}
+
+.calendar-panel[data-theme="halloween"] {
+  border-color: #785045;
+  --surface: #201823;
+  --tile: #2a2031;
+  --line: #48364d;
+  --muted: #c6b4ca;
+  --accent: #ffb277;
+}
+
+.calendar-hero {
+  display: flex;
+  align-items: flex-start;
+  min-height: 310px;
+  overflow: hidden;
+}
+
+.calendar-art,
+.calendar-panel::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.calendar-art { z-index: -2; object-position: left center; }
+.calendar-panel::before {
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(0deg, #0d100ce8, transparent 48%),
+    linear-gradient(90deg, transparent 12%, #17160f9c 29%, #21190fec 48%, #23190df7);
+}
+.calendar-panel[data-theme="halloween"]::before {
+  background:
+    linear-gradient(0deg, #140e18ed, transparent 48%),
+    linear-gradient(90deg, transparent 12%, #231725a1 29%, #241628ed 48%, #221324f7);
+}
+.calendar-panel[data-theme="christmas"]::before {
+  background: rgb(5 12 22 / 12%);
+}
+
+.calendar-panel[data-theme="christmas"] .calendar-content {
+  margin: clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) 0;
+  padding: clamp(12px, 1.6vw, 22px);
+  border: 1px solid #d9ae62;
+  border-radius: 22px;
+  background: rgb(8 17 28 / 89%);
+  box-shadow:
+    inset 0 0 18px #eab45f46,
+    0 0 10px #ffd48770,
+    0 0 30px #eea74b42,
+    0 13px 35px #020914b3;
+}
+
+[data-theme="christmas"] .calendar-heading h1 {
+  line-height: 1.04;
+  color: #fff0ce;
+  text-shadow: 0 2px 5px #030b15, 0 4px 22px #030b15;
+}
+
+[data-theme="christmas"] .calendar-season {
+  color: #ffe1ac;
+}
+
+.calendar-heading { padding: clamp(23px, 3vw, 40px); }
+.calendar-season {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.calendar-heading h1 {
+  margin: 10px 0 0;
+  font: 500 clamp(2.25rem, 4.2vw, 4rem) / 0.96 Georgia, serif;
+  text-wrap: balance;
+  text-shadow: 0 3px 12px #140d08;
+}
+
+.calendar-content { padding: clamp(15px, 2.5vw, 34px); }
+.calendar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.calendar-top h2 { margin: 1px 0 0; color: var(--accent); font: 600 clamp(1.35rem, 2.4vw, 2rem) Georgia, serif; }
+.calendar-top p, .calendar-notice {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.calendar-panel button { font-family: inherit; }
+.calendar-panel button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.calendar-close {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--tile);
+  color: var(--ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+.calendar-grid li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.calendar-day {
+  --wrap: #d74849;
+  --fold: #8f202c;
+  --ribbon: #ffe2a0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 105px);
+  min-height: 91px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #fff6d9;
+  isolation: isolate;
+}
+
+[data-theme="neutral"] .calendar-grid li:nth-child(3n + 2) button { --wrap: #4aa67c; --fold: #206045; --ribbon: #ffe6ac; }
+[data-theme="neutral"] .calendar-grid li:nth-child(3n) button { --wrap: #d68c46; --fold: #964027; --ribbon: #fff0be; }
+
+[data-theme="christmas"] .calendar-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(5px, 0.75vw, 11px);
+}
+
+[data-theme="christmas"] .calendar-day {
+  min-height: clamp(68px, 11vh, 106px);
+  border: 1px solid #b18c5350;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at center, #c8a16b1b, #08152245 78%);
+}
+
+[data-theme="christmas"] .calendar-day[data-state="available"] {
+  border-color: #f7cd81;
+  background: radial-gradient(ellipse at center, #eab25942, #13192380 78%);
+}
+
+[data-theme="christmas"] .calendar-day:is([data-day="24"], [data-day="25"]) {
+  border-color: #d5a456a8;
+  background: radial-gradient(ellipse at center, #efae4f47, #13192380 78%);
+  box-shadow: inset 0 0 12px #ffd27c25;
+}
+
+[data-theme="christmas"] .calendar-day:is([data-state="available"], [data-day="24"], [data-day="25"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 17% 32%, #fff1c6 1px, #eea54188 2px, transparent 5px),
+    radial-gradient(circle at 81% 20%, #fff8dc 1px, #ffc27699 2px, transparent 6px),
+    radial-gradient(circle at 86% 62%, #ffe9b3 1px, #eea54177 2px, transparent 5px),
+    radial-gradient(circle at 25% 73%, #fff2c5 1px, transparent 3px);
+  animation: calendar-sparkle 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes calendar-sparkle {
+  from { opacity: 0.48; }
+  to { opacity: 1; }
+}
+
+[data-theme="christmas"] .calendar-day-number {
+  border: 0;
+  margin-bottom: 3px;
+  background: transparent;
+  color: #ffdd9c;
+  font: italic 700 1.17rem Georgia, serif;
+  text-shadow: 0 2px 3px #090807;
+}
+
+[data-theme="christmas"] .calendar-day[data-state="available"] .calendar-day-number {
+  background: transparent;
+  color: #fff1cc;
+}
+
+.calendar-prop {
+  position: absolute;
+  width: min(77%, 73px);
+  height: 73px;
+  z-index: -1;
+  transform: rotate(-5deg);
+  transition: transform 180ms ease, filter 180ms ease;
+  filter: drop-shadow(0 7px 5px rgb(0 0 0 / 38%));
+}
+
+.calendar-grid li:nth-child(even) .calendar-prop { transform: rotate(5deg); }
+
+.calendar-prop-top,
+.calendar-prop-body {
+  position: absolute;
+  display: block;
+  background:
+    linear-gradient(90deg, transparent 40%, var(--ribbon) 40% 59%, transparent 59%),
+    linear-gradient(145deg, var(--wrap), var(--fold));
+}
+
+.calendar-prop-body {
+  inset: 29% 8% 6%;
+  border-radius: 5px 5px 10px 10px;
+  box-shadow: inset -5px -6px 0 rgb(0 0 0 / 16%);
+}
+
+.calendar-prop-top {
+  inset: 24% 1% auto;
+  height: 21%;
+  border-radius: 5px;
+  z-index: 1;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 23%), inset 0 2px 0 rgb(255 255 255 / 20%);
+}
+
+.calendar-prop-top::before,
+.calendar-prop-top::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 92%;
+  width: 28%;
+  height: 15px;
+  border: 4px solid var(--ribbon);
+  border-radius: 60% 60% 12% 60%;
+}
+
+.calendar-prop-top::before { right: 49%; transform: rotate(13deg); }
+.calendar-prop-top::after { left: 49%; transform: scaleX(-1) rotate(13deg); }
+
+[data-theme="christmas"] .calendar-day .calendar-prop {
+  width: min(100%, 88px);
+  height: auto;
+  aspect-ratio: 1;
+  background: url("../../assets/christmas-gifts.png") 0 0 / 200% 200% no-repeat;
+  transform: translateY(-7px);
+  filter: drop-shadow(0 5px 5px #0008);
+}
+
+[data-theme="christmas"] .calendar-day:is([data-state="claimed"], [data-state="expired"]) .calendar-prop {
+  background-position-x: 100%;
+}
+
+[data-theme="christmas"] .calendar-day:is([data-day="24"], [data-day="25"]) .calendar-prop {
+  background-position-y: 100%;
+}
+
+[data-theme="christmas"] .calendar-prop > span {
+  display: none;
+}
+
+[data-theme="halloween"] .calendar-prop-top {
+  inset: 4% auto auto 45%;
+  width: 15%;
+  height: 28%;
+  background: linear-gradient(#92aa53, #3f5431);
+  border-radius: 70% 20% 20% 30%;
+  transform: rotate(12deg);
+  box-shadow: none;
+}
+
+[data-theme="halloween"] .calendar-prop-top::before,
+[data-theme="halloween"] .calendar-prop-top::after { content: none; }
+
+[data-theme="halloween"] .calendar-prop-body {
+  inset: 21% 0 5%;
+  border-radius: 46% 46% 40% 40%;
+  background:
+    radial-gradient(ellipse at 50% 34%, #ffc050, #e77723 47%, transparent 48%),
+    radial-gradient(ellipse at 27% 42%, #e98229, #a8361b 55%, transparent 56%),
+    radial-gradient(ellipse at 75% 42%, #ef8c2d, #ab361c 57%);
+  box-shadow: inset 0 -6px 0 rgb(91 22 16 / 33%);
+}
+
+[data-theme="halloween"] .calendar-prop-body::before,
+[data-theme="halloween"] .calendar-prop-body::after {
+  content: "";
+  position: absolute;
+  top: 28%;
+  width: 20%;
+  height: 23%;
+  background: #4a211b;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+[data-theme="halloween"] .calendar-prop-body::before { left: 23%; transform: rotate(9deg); }
+[data-theme="halloween"] .calendar-prop-body::after { right: 23%; transform: rotate(-9deg); }
+[data-theme="halloween"] .calendar-day[data-state="available"] .calendar-prop-body::before,
+[data-theme="halloween"] .calendar-day[data-state="available"] .calendar-prop-body::after { background: #fff2a2; }
+
+[data-theme="halloween"] .calendar-day:is([data-state="claimed"], [data-state="expired"]) .calendar-prop-top {
+  inset: 4% auto auto 14%;
+  width: 52%;
+  height: 19%;
+  border-radius: 65% 65% 24% 24%;
+  background: linear-gradient(160deg, #f2a447, #a63b1f);
+  box-shadow: inset 0 -3px #712a20;
+  transform: translateY(-28%) rotate(-24deg);
+}
+
+[data-theme="halloween"] .calendar-day:is([data-state="claimed"], [data-state="expired"]) .calendar-prop-top::before {
+  content: "";
+  inset: auto auto 85% 44%;
+  width: 22%;
+  height: 12px;
+  border: 0;
+  border-radius: 80% 25% 20% 20%;
+  background: linear-gradient(#92aa53, #3f5431);
+}
+
+[data-theme="halloween"] .calendar-day:is([data-state="claimed"], [data-state="expired"]) .calendar-prop-body {
+  top: 37%;
+  border-radius: 26% 26% 42% 42%;
+}
+
+[data-theme="halloween"] .calendar-day:is([data-state="claimed"], [data-state="expired"]) .calendar-prop-body::after {
+  inset: -28% 3% auto;
+  width: auto;
+  height: 40%;
+  border: 3px solid #d6742c;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 100%, #873b22, #35191c 73%);
+  box-shadow: inset 0 3px 4px #200f13;
+  clip-path: none;
+  transform: none;
+}
+
+[data-theme="halloween"] .calendar-day:is([data-state="claimed"], [data-state="expired"]) .calendar-prop-body::before {
+  content: none;
+}
+
+.calendar-day-number {
+  align-self: end;
+  display: grid;
+  place-items: center;
+  min-width: 1.7em;
+  min-height: 1.7em;
+  margin-bottom: 7px;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  background: #241d21;
+  font-weight: 800;
+  font-size: 0.83rem;
+}
+
+.calendar-day-check {
+  position: absolute;
+  top: 7px;
+  right: 5px;
+  color: #c4f4a4;
+  font-weight: 800;
+  text-shadow: 0 2px 4px #000;
+}
+
+.calendar-day[data-state="empty"] { opacity: 0.42; }
+[data-theme="christmas"] .calendar-day[data-state="empty"] { opacity: 0.73; }
+.calendar-day[data-state="expired"] { opacity: 0.55; }
+[data-theme="christmas"] .calendar-day[data-state="expired"] { opacity: 0.75; }
+.calendar-day:not([data-state="available"]) .calendar-prop { filter: saturate(0.65) drop-shadow(0 7px 5px #0006); }
+.calendar-day[data-state="available"] { cursor: pointer; }
+.calendar-day[data-state="available"] .calendar-prop {
+  filter: drop-shadow(0 0 11px var(--accent)) drop-shadow(0 8px 8px #0008);
+}
+.calendar-day[data-state="available"] .calendar-day-number {
+  background: var(--accent);
+  color: #271b18;
+  border-color: var(--accent);
+}
+.calendar-day[data-state="available"]:hover:not(:disabled) .calendar-prop {
+  transform: translateY(-8px) rotate(-8deg) scale(1.08);
+}
+.calendar-day[data-state="available"]:active:not(:disabled) .calendar-prop {
+  transform: translateY(-2px) scale(0.96);
+}
+[data-theme="christmas"] .calendar-day[data-state="available"] .calendar-prop {
+  filter: drop-shadow(0 0 9px #ffd487b0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar-prop { transition: none; }
+  [data-theme="christmas"] .calendar-day::before { animation: none; }
+}
+.calendar-feedback { color: var(--accent); margin: 14px 0 0; font-size: 0.85rem; }
+.calendar-feedback:empty { display: none; }
+
+@media (max-width: 920px) {
+  .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-theme="christmas"] .calendar-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .calendar-panel { grid-template-columns: 1fr; }
+  .calendar-panel[data-theme="christmas"] { grid-template-columns: 1fr; }
+  .calendar-panel[data-theme="christmas"] .calendar-content { margin: 10px; }
+  .calendar-hero { min-height: 170px; }
+  .calendar-art { object-position: center 58%; }
+  .calendar-panel::before { background: linear-gradient(0deg, #21190f 60%, #21190f80 82%, transparent); }
+  .calendar-panel[data-theme="halloween"]::before { background: linear-gradient(0deg, #241628 60%, #24162880 82%, transparent); }
+  .calendar-day { min-height: 80px; }
+  .calendar-prop { height: 61px; }
+}
